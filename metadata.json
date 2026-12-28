@@ -1,0 +1,6 @@
+{
+  "name": "SC-991SP Calculadora Científica",
+  "description": "Calculadora científica avanzada con pantalla de libro de texto natural, 12 aplicaciones matemáticas y navegación por menús en español.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden !important;
+    overscroll-behavior: none !important;
+    touch-action: none !important;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    background-color: #16191f;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    color: #f1f5f9;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-lcd {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-key {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Authentic 4-gradation high-resolution pale mint-gray LCD display */
+.lcd-surface {
+  background-color: #d6e6da;
+  background-image:
+    radial-gradient(rgba(20, 30, 24, 0.045) 1px, transparent 0),
+    linear-gradient(170deg, rgba(255, 255, 255, 0.32) 0%, rgba(206, 224, 211, 0.14) 55%, rgba(20, 34, 26, 0.06) 100%);
+  background-size: 2.5px 2.5px, 100% 100%;
+  box-shadow:
+    inset 0 2px 5px rgba(24, 36, 28, 0.28),
+    inset 0 0 0 1px rgba(90, 108, 96, 0.45);
+}
+
+/* Clean pearl-white / matte silver CW hardware chassis */
+.chassis-outer {
+  background: linear-gradient(180deg, #f2f3f5 0%, #e4e6ea 50%, #d8dbe0 100%);
+  box-shadow:
+    0 26px 64px rgba(0, 0, 0, 0.55),
+    0 6px 18px rgba(0, 0, 0, 0.35),
+    inset 0 2px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -3px 6px rgba(110, 116, 126, 0.4);
+}
+
+.chassis-face {
+  background: linear-gradient(180deg, #e7e9ec 0%, #e1e3e7 55%, #dcdfe4 100%);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.8),
+    0 0 0 1px rgba(154, 160, 170, 0.55);
+}
+
+/* Recessed pale frame around LCD */
+.lcd-recess {
+  background: linear-gradient(180deg, #d7dae0 0%, #e4e7ec 100%);
+  box-shadow:
+    inset 0 1px 3px rgba(100, 106, 116, 0.35),
+    0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+/* Deep espresso-glass photovoltaic solar panel */
+.solar-panel {
+  background: linear-gradient(180deg, #2d1e1b 0%, #1d1210 55%, #271916 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* Circular convex matte pearl-gray hardware keys */
+.key-cw {
+  background: linear-gradient(180deg, #e7e9ec 0%, #d9dce1 65%, #cfd3d9 100%);
+  border: 1px solid #8f959f;
+  box-shadow:
+    0 1.5px 2px rgba(45, 50, 58, 0.28),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.85),
+    inset 0 -1.5px 2px rgba(120, 126, 136, 0.3);
+  transition: transform 60ms cubic-bezier(0.16, 1, 0.3, 1), filter 60ms ease;
+}
+.key-cw:hover {
+  filter: brightness(1.03);
+}
+.key-cw:active,
+.key-cw[data-pressed="true"] {
+  transform: translateY(1.2px) scale(0.96);
+  box-shadow:
+    0 0.5px 1px rgba(45, 50, 58, 0.35),
+    inset 0 1.5px 2.5px rgba(90, 96, 108, 0.4);
+}
+
+/* Iconic cobalt-blue SHIFT key */
+.key-cw-shift {
+  background: linear-gradient(180deg, #1b48ad 0%, #133688 65%, #0e2a6e 100%);
+  border: 1px solid #0c235c;
+  box-shadow:
+    0 1.5px 2.5px rgba(10, 28, 74, 0.45),
+    inset 0 1.5px 1px rgba(130, 175, 255, 0.45),
+    inset 0 -1.5px 2px rgba(8, 22, 60, 0.55);
+  transition: transform 60ms cubic-bezier(0.16, 1, 0.3, 1), filter 60ms ease;
+}
+.key-cw-shift:hover {
+  filter: brightness(1.08);
+}
+.key-cw-shift:active,
+.key-cw-shift[data-pressed="true"] {
+  transform: translateY(1.2px) scale(0.96);
+}
+.key-cw-shift-on {
+  box-shadow:
+    0 0 0 2.5px rgba(27, 72, 173, 0.45),
+    0 0 10px rgba(27, 72, 173, 0.55),
+    inset 0 1px 2px rgba(255, 255, 255, 0.45);
+}
+
+/* Cross directional pad halo recess */
+.dpad-well {
+  background: radial-gradient(circle at center, rgba(160, 166, 176, 0.25) 0%, rgba(160, 166, 176, 0.08) 60%, transparent 72%);
+}
+
+@keyframes lcd-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.lcd-cursor {
+  animation: lcd-blink 0.95s steps(1, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lcd-cursor {
+    animation: none;
+    opacity: 1;
+  }
+}
